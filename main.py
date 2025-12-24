@@ -10,7 +10,7 @@ def clean_numeric(val):
     except: return np.nan
 
 class IndexBasedVariance:
-    def __init__(self, csv_path):
+    def __init__(self, csv_path = "1d_1y.csv"):
         df = pd.read_csv(csv_path)
         df['Last'] = df['Last'].apply(clean_numeric)
         day_map = {'VIX1D': 1, 'VIX9D': 9, 'VIX INDEX': 30, 'VIX3M': 91, 'VIX6M': 182, 'VIX1Y': 365}
@@ -33,7 +33,7 @@ class IndexBasedVariance:
         return pd.DataFrame(results)
 
 class FuturesBasedVariance:
-    def __init__(self, csv_path):
+    def __init__(self, csv_path = "vx_futures"):
         df = pd.read_csv(csv_path)
         df['Last'] = df['Last'].apply(clean_numeric)
         self.spot_vix = df[df['Financial Instrument'].str.contains('VIX INDEX', na=False)]['Last'].values[0]
@@ -93,4 +93,4 @@ def plot_all(idx_obj, fut_obj):
     plt.savefig('vol_analysis.png')
 
 # Execution
-plot_all(IndexBasedVariance('1d_1y.csv'), FuturesBasedVariance('vx_futures2.csv'))
+plot_all(IndexBasedVariance('1d_1y.csv'), FuturesBasedVariance('vx_futures.csv'))
